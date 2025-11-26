@@ -33,12 +33,10 @@ public class Recipe {
     @CreationTimestamp
     private LocalDateTime publicationDate;
 
-    // Relación con Usuario
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // Relación con Categorías (Simple ManyToMany)
     @ManyToMany
     @JoinTable(
             name = "recipe_category",
@@ -47,11 +45,9 @@ public class Recipe {
     )
     private List<Category> categories = new ArrayList<>();
 
-    // Relación con Pasos (1 Receta -> N Pasos)
     @OneToMany(mappedBy = "recipe", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Step> steps = new ArrayList<>();
 
-    // Relación con Ingredientes (vía la entidad intermedia)
     @OneToMany(mappedBy = "recipe", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<RecipeIngredient> recipeIngredients = new ArrayList<>();
 }
