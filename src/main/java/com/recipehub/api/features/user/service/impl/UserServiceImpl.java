@@ -4,7 +4,7 @@ import com.recipehub.api.features.user.UserMapper;
 import com.recipehub.api.features.user.dto.UserRequest;
 import com.recipehub.api.features.user.dto.UserResponse;
 import com.recipehub.api.features.user.model.User;
-import com.recipehub.api.features.user.repository.IUserRepository;
+import com.recipehub.api.features.user.repository.UserRepository;
 import com.recipehub.api.features.user.service.IUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,13 +17,13 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class UserServiceImpl implements IUserService {
 
-    private final IUserRepository IUserRepository;
+    private final UserRepository UserRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
 
     @Override
     public List<UserResponse> getAllUsers() {
-        return IUserRepository.findAll()
+        return UserRepository.findAll()
                 .stream()
                 .map(userMapper::toResponse)
                 .collect(Collectors.toList());
@@ -31,21 +31,21 @@ public class UserServiceImpl implements IUserService {
 
     @Override
     public UserResponse getUserById(Long id) {
-        User user = IUserRepository.findById(id)
+        User user = UserRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         return userMapper.toResponse(user);
     }
 
     @Override
     public UserResponse createUser(UserRequest request) {
-        if (IUserRepository.existsByEmail(request.getEmail())) {
+        if (UserRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("El email ya existe");
         }
 
         User user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
-        User savedUser = IUserRepository.save(user);
+        User savedUser = UserRepository.save(user);
         return userMapper.toResponse(savedUser);
     }
 }
