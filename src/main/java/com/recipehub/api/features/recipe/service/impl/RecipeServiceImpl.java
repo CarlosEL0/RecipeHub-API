@@ -11,6 +11,8 @@ import com.recipehub.api.features.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.stream.Collectors;
+import com.recipehub.api.features.recipe.dto.RecipeDetailResponse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -87,5 +89,20 @@ public class RecipeServiceImpl implements IRecipeService {
         recipeRepository.save(recipe);
 
         return recipeMapper.toResponse(recipe);
+    }
+
+    @Override
+    public List<RecipeResponse> getAllRecipes() {
+        return recipeRepository.findAll()
+                .stream()
+                .map(recipeMapper::toResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public RecipeDetailResponse getRecipeById(Long id) {
+        Recipe recipe = recipeRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Receta no encontrada"));
+        return recipeMapper.toDetailResponse(recipe);
     }
 }

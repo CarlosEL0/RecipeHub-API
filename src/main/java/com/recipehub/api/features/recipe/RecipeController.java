@@ -10,6 +10,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import java.util.List;
+import com.recipehub.api.features.recipe.dto.RecipeDetailResponse;
 
 @RestController
 @RequestMapping("/api/v1/recipes")
@@ -21,5 +25,15 @@ public class RecipeController {
     @PostMapping
     public ResponseEntity<RecipeResponse> createRecipe(@RequestBody CreateRecipeRequest request) {
         return new ResponseEntity<>(recipeService.createRecipe(request), HttpStatus.CREATED);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<RecipeResponse>> getAllRecipes() {
+        return ResponseEntity.ok(recipeService.getAllRecipes());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<RecipeDetailResponse> getRecipeById(@PathVariable Long id) {
+        return ResponseEntity.ok(recipeService.getRecipeById(id));
     }
 }
