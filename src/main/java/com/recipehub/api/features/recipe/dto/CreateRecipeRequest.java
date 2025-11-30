@@ -10,6 +10,7 @@ public class CreateRecipeRequest {
     private String description;
     private Integer preparationTime;
     private Integer portions;
+    private String imageUrl;
 
     private List<IngredientDto> ingredients;
     private List<String> steps;

@@ -39,6 +39,7 @@ public class RecipeServiceImpl implements IRecipeService {
         recipe.setDescription(request.getDescription());
         recipe.setPreparationTime(request.getPreparationTime());
         recipe.setPortions(request.getPortions());
+        recipe.setImageUrl(request.getImageUrl());
         recipe.setUser(author);
 
         List<Category> categories = new ArrayList<>();

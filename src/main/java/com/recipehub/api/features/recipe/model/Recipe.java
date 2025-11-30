@@ -29,6 +29,9 @@ public class Recipe {
 
     private Integer portions;
 
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
     @Column(name = "publication_date", updatable = false)
     @CreationTimestamp
     private LocalDateTime publicationDate;

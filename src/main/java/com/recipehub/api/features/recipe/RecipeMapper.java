@@ -1,6 +1,5 @@
 package com.recipehub.api.features.recipe;
 
-import com.recipehub.api.features.recipe.dto.CreateRecipeRequest;
 import com.recipehub.api.features.recipe.dto.RecipeDetailResponse;
 import com.recipehub.api.features.recipe.dto.RecipeResponse;
 import com.recipehub.api.features.recipe.model.Recipe;
@@ -15,7 +14,12 @@ public class RecipeMapper {
         RecipeResponse response = new RecipeResponse();
         response.setId(recipe.getId());
         response.setTitle(recipe.getTitle());
+        response.setDescription(recipe.getDescription());
+        response.setImageUrl(recipe.getImageUrl());
+        response.setPreparationTime(recipe.getPreparationTime());
+        response.setPortions(recipe.getPortions());
         response.setAuthorName(recipe.getUser().getName());
+        response.setAuthorId(recipe.getUser().getId());
         response.setPublicationDate(recipe.getPublicationDate());
         return response;
     }
