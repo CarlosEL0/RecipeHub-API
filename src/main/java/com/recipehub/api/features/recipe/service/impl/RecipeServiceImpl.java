@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.stream.Collectors;
 import com.recipehub.api.features.recipe.dto.RecipeDetailResponse;
+import com.recipehub.api.features.favorite.repository.FavoriteRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +27,7 @@ public class RecipeServiceImpl implements IRecipeService {
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
     private final RecipeMapper recipeMapper;
+    private final FavoriteRepository favoriteRepository;
 
     @Override
     @Transactional
@@ -93,11 +95,28 @@ public class RecipeServiceImpl implements IRecipeService {
     }
 
     @Override
-    public List<RecipeResponse> getAllRecipes() {
-        return recipeRepository.findAll()
+    public List<RecipeResponse> getAllRecipes(Long userId) {
+        List<RecipeResponse> responses = recipeRepository.findAll()
                 .stream()
                 .map(recipeMapper::toResponse)
                 .collect(Collectors.toList());
+
+        // Si recibimos un usuario, verificamos cuáles son sus favoritas
+        if (userId != null) {
+            // Obtenemos los IDs de las recetas que este usuario ama
+            List<Long> favoriteRecipeIds = favoriteRepository.findByUserId(userId).stream()
+                    .map(fav -> fav.getRecipe().getId())
+                    .collect(Collectors.toList());
+
+            // Marcamos en true las que coincidan
+            responses.forEach(r -> {
+                if (favoriteRecipeIds.contains(r.getId())) {
+                    r.setFavorite(true);
+                }
+            });
+        }
+
+        return responses;
     }
 
     @Override

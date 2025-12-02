@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import java.util.List;
 import com.recipehub.api.features.recipe.dto.RecipeDetailResponse;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/v1/recipes")
@@ -28,8 +29,9 @@ public class RecipeController {
     }
 
     @GetMapping
-    public ResponseEntity<List<RecipeResponse>> getAllRecipes() {
-        return ResponseEntity.ok(recipeService.getAllRecipes());
+    public ResponseEntity<List<RecipeResponse>> getAllRecipes(
+            @RequestParam(required = false) Long userId) { // <--- Nuevo parámetro
+        return ResponseEntity.ok(recipeService.getAllRecipes(userId));
     }
 
     @GetMapping("/{id}")

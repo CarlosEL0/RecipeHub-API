@@ -14,4 +14,5 @@ public class RecipeResponse {
     private String authorName;
     private Long authorId;
     private LocalDateTime publicationDate;
+    private boolean isFavorite;
 }
