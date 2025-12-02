@@ -31,6 +31,7 @@ public class RecipeMapper {
         response.setDescription(recipe.getDescription());
         response.setPreparationTime(recipe.getPreparationTime());
         response.setPortions(recipe.getPortions());
+        response.setImageUrl(recipe.getImageUrl());
         response.setAuthorName(recipe.getUser().getName());
         response.setPublicationDate(recipe.getPublicationDate());
 

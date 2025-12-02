@@ -11,6 +11,7 @@ public class RecipeDetailResponse {
     private String description;
     private Integer preparationTime;
     private Integer portions;
+    private String imageUrl;
     private String authorName;
     private LocalDateTime publicationDate;
     private List<String> categories;
