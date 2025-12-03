@@ -38,4 +38,9 @@ public class RecipeController {
     public ResponseEntity<RecipeDetailResponse> getRecipeById(@PathVariable Long id) {
         return ResponseEntity.ok(recipeService.getRecipeById(id));
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<RecipeResponse>> searchRecipes(@RequestParam String query) {
+        return ResponseEntity.ok(recipeService.searchRecipes(query));
+    }
 }

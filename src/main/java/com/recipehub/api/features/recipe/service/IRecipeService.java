@@ -9,4 +9,5 @@ public interface IRecipeService {
     RecipeResponse createRecipe(CreateRecipeRequest request);
     List<RecipeResponse> getAllRecipes(Long userId);
     RecipeDetailResponse getRecipeById(Long id);
+    List<RecipeResponse> searchRecipes(String query);
 }

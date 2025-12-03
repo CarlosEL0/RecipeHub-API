@@ -15,7 +15,7 @@ public class MealPlanMapper {
         response.setRecipeId(mealPlan.getRecipe().getId());
         response.setRecipeTitle(mealPlan.getRecipe().getTitle());
         response.setPreparationTime(mealPlan.getRecipe().getPreparationTime());
-        // response.setRecipeImageUrl(...) // Mapear imagen cuando esté lista
+        response.setRecipeImageUrl(mealPlan.getRecipe().getImageUrl());
         return response;
     }
 }

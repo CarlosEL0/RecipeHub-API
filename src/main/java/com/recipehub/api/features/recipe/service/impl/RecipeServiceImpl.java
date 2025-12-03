@@ -101,9 +101,7 @@ public class RecipeServiceImpl implements IRecipeService {
                 .map(recipeMapper::toResponse)
                 .collect(Collectors.toList());
 
-        // Si recibimos un usuario, verificamos cuáles son sus favoritas
         if (userId != null) {
-            // Obtenemos los IDs de las recetas que este usuario ama
             List<Long> favoriteRecipeIds = favoriteRepository.findByUserId(userId).stream()
                     .map(fav -> fav.getRecipe().getId())
                     .collect(Collectors.toList());
@@ -124,5 +122,17 @@ public class RecipeServiceImpl implements IRecipeService {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Receta no encontrada"));
         return recipeMapper.toDetailResponse(recipe);
+    }
+
+    @Override
+    public List<RecipeResponse> searchRecipes(String query) {
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+
+        return recipeRepository.findByTitleContainingIgnoreCaseOrDescriptionContainingIgnoreCase(query, query)
+                .stream()
+                .map(recipeMapper::toResponse)
+                .collect(Collectors.toList());
     }
 }
