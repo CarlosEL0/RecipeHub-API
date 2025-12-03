@@ -43,4 +43,9 @@ public class RecipeController {
     public ResponseEntity<List<RecipeResponse>> searchRecipes(@RequestParam String query) {
         return ResponseEntity.ok(recipeService.searchRecipes(query));
     }
+
+    @GetMapping("/author/{userId}")
+    public ResponseEntity<List<RecipeResponse>> getRecipesByAuthor(@PathVariable Long userId) {
+        return ResponseEntity.ok(recipeService.getRecipesByAuthor(userId));
+    }
 }

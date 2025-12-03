@@ -135,4 +135,12 @@ public class RecipeServiceImpl implements IRecipeService {
                 .map(recipeMapper::toResponse)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public List<RecipeResponse> getRecipesByAuthor(Long authorId) {
+        return recipeRepository.findByUserId(authorId)
+                .stream()
+                .map(recipeMapper::toResponse)
+                .collect(Collectors.toList());
+    }
 }

@@ -10,4 +10,5 @@ public interface IRecipeService {
     List<RecipeResponse> getAllRecipes(Long userId);
     RecipeDetailResponse getRecipeById(Long id);
     List<RecipeResponse> searchRecipes(String query);
+    List<RecipeResponse> getRecipesByAuthor(Long authorId);
 }
