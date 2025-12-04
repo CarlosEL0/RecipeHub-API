@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.stream.Collectors;
 import com.recipehub.api.features.recipe.dto.RecipeDetailResponse;
 import com.recipehub.api.features.favorite.repository.FavoriteRepository;
+import com.recipehub.api.features.recipe.model.RecipeIngredient;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -92,6 +93,76 @@ public class RecipeServiceImpl implements IRecipeService {
         recipeRepository.save(recipe);
 
         return recipeMapper.toResponse(recipe);
+    }
+
+    @Override
+    @Transactional
+    public RecipeResponse updateRecipe(Long id, CreateRecipeRequest request) {
+        Recipe recipe = recipeRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Receta no encontrada"));
+
+        // Actualizar campos básicos
+        recipe.setTitle(request.getTitle());
+        recipe.setDescription(request.getDescription());
+        recipe.setPreparationTime(request.getPreparationTime());
+        recipe.setPortions(request.getPortions());
+        if (request.getImageUrl() != null && !request.getImageUrl().isBlank()) {
+            recipe.setImageUrl(request.getImageUrl());
+        }
+
+        // Actualizar Categorías
+        recipe.getCategories().clear();
+        for (String catName : request.getCategories()) {
+            Category category = categoryRepository.findByName(catName)
+                    .orElseGet(() -> {
+                        // --- CORRECCIÓN AQUÍ ---
+                        Category newCat = new Category();
+                        newCat.setName(catName); // ¡Faltaba poner el nombre!
+                        return categoryRepository.save(newCat);
+                    });
+            recipe.getCategories().add(category);
+        }
+
+        // Actualizar Pasos
+        recipe.getSteps().clear();
+        for (int i = 0; i < request.getSteps().size(); i++) {
+            Step step = new Step();
+            step.setStepNumber(i + 1);
+            step.setDescription(request.getSteps().get(i));
+            step.setRecipe(recipe);
+            recipe.getSteps().add(step);
+        }
+
+        // Actualizar Ingredientes
+        recipe.getRecipeIngredients().clear();
+        for (CreateRecipeRequest.IngredientDto ingDto : request.getIngredients()) {
+            Ingredient ingredient = ingredientRepository.findByName(ingDto.getName())
+                    .orElseGet(() -> {
+                        // --- CORRECCIÓN AQUÍ ---
+                        Ingredient newIng = new Ingredient();
+                        newIng.setName(ingDto.getName()); // ¡Faltaba poner el nombre!
+                        return ingredientRepository.save(newIng);
+                    });
+
+            RecipeIngredient relation = new RecipeIngredient();
+            relation.setRecipe(recipe);
+            relation.setIngredient(ingredient);
+            relation.setQuantity(ingDto.getQuantity());
+            relation.getId().setRecipeId(recipe.getId());
+            relation.getId().setIngredientId(ingredient.getId());
+
+            recipe.getRecipeIngredients().add(relation);
+        }
+
+        return recipeMapper.toResponse(recipeRepository.save(recipe));
+    }
+
+    @Override
+    public void deleteRecipe(Long id) {
+        if (!recipeRepository.existsById(id)) {
+            throw new RuntimeException("Receta no encontrada");
+        }
+        recipeRepository.deleteById(id);
     }
 
     @Override

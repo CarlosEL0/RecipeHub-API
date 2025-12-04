@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import java.util.List;
 import com.recipehub.api.features.recipe.dto.RecipeDetailResponse;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 @RestController
 @RequestMapping("/api/v1/recipes")
@@ -47,5 +49,16 @@ public class RecipeController {
     @GetMapping("/author/{userId}")
     public ResponseEntity<List<RecipeResponse>> getRecipesByAuthor(@PathVariable Long userId) {
         return ResponseEntity.ok(recipeService.getRecipesByAuthor(userId));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<RecipeResponse> updateRecipe(@PathVariable Long id, @RequestBody CreateRecipeRequest request) {
+        return ResponseEntity.ok(recipeService.updateRecipe(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteRecipe(@PathVariable Long id) {
+        recipeService.deleteRecipe(id);
+        return ResponseEntity.noContent().build();
     }
 }
