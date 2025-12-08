@@ -27,6 +27,7 @@ public class RecipeMapper {
     public RecipeDetailResponse toDetailResponse(Recipe recipe) {
         RecipeDetailResponse response = new RecipeDetailResponse();
         response.setId(recipe.getId());
+        response.setAuthorId(recipe.getUser().getId());
         response.setTitle(recipe.getTitle());
         response.setDescription(recipe.getDescription());
         response.setPreparationTime(recipe.getPreparationTime());

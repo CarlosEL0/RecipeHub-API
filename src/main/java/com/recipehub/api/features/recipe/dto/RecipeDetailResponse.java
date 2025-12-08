@@ -17,6 +17,7 @@ public class RecipeDetailResponse {
     private List<String> categories;
     private List<IngredientDto> ingredients;
     private List<StepDto> steps;
+    private Long authorId;
 
     @Data
     public static class IngredientDto {
