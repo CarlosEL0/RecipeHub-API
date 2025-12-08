@@ -101,7 +101,10 @@ public class RecipeServiceImpl implements IRecipeService {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Receta no encontrada"));
 
-        // Actualizar campos básicos
+        if (!recipe.getUser().getId().equals(request.getUserId())) {
+            throw new RuntimeException("No tienes permiso para editar esta receta");
+        }
+
         recipe.setTitle(request.getTitle());
         recipe.setDescription(request.getDescription());
         recipe.setPreparationTime(request.getPreparationTime());
@@ -110,20 +113,17 @@ public class RecipeServiceImpl implements IRecipeService {
             recipe.setImageUrl(request.getImageUrl());
         }
 
-        // Actualizar Categorías
         recipe.getCategories().clear();
         for (String catName : request.getCategories()) {
             Category category = categoryRepository.findByName(catName)
                     .orElseGet(() -> {
-                        // --- CORRECCIÓN AQUÍ ---
                         Category newCat = new Category();
-                        newCat.setName(catName); // ¡Faltaba poner el nombre!
+                        newCat.setName(catName);
                         return categoryRepository.save(newCat);
                     });
             recipe.getCategories().add(category);
         }
 
-        // Actualizar Pasos
         recipe.getSteps().clear();
         for (int i = 0; i < request.getSteps().size(); i++) {
             Step step = new Step();
