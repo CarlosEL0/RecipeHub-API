@@ -209,9 +209,21 @@ public class RecipeServiceImpl implements IRecipeService {
 
     @Override
     public List<RecipeResponse> getRecipesByAuthor(Long authorId) {
-        return recipeRepository.findByUserId(authorId)
+        List<RecipeResponse> responses = recipeRepository.findByUserId(authorId)
                 .stream()
                 .map(recipeMapper::toResponse)
                 .collect(Collectors.toList());
+
+        List<Long> favoriteRecipeIds = favoriteRepository.findByUserId(authorId).stream()
+                .map(fav -> fav.getRecipe().getId())
+                .collect(Collectors.toList());
+
+        responses.forEach(r -> {
+            if (favoriteRecipeIds.contains(r.getId())) {
+                r.setFavorite(true);
+            }
+        });
+
+        return responses;
     }
 }
